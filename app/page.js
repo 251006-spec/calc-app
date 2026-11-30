@@ -1,69 +1,94 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+
+export default function CalculatorPage() {
+  const [price, setPrice] = useState('');
+  const [discount, setDiscount] = useState('0');
+  const [taxRate, setTaxRate] = useState(10);
+
+  // 入力値を数値に変換（空欄の場合は0として扱う）
+  const numericPrice = Number(price) || 0;
+  const numericDiscount = Number(discount) || 0;
+
+  // 計算ロジック
+  const discountedPrice = Math.floor(numericPrice * (1 - numericDiscount / 100));
+  const finalPrice = Math.floor(discountedPrice * (1 + taxRate / 100));
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+    <main className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+      <div className="bg-white p-6 rounded-xl shadow-md w-full max-w-md space-y-5">
+        <h1 className="text-xl font-bold text-gray-800 text-center">
+          割引・税込計算ツール
+        </h1>
+
+        {/* 元値の入力 */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            元の金額（円）
+          </label>
+          <input
+            type="number"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+            placeholder="例: 1000"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900"
+          />
+        </div>
+
+        {/* 割引率の入力 */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            割引率（%）
+          </label>
+          <input
+            type="number"
+            value={discount}
+            onChange={(e) => setDiscount(e.target.value)}
+            placeholder="例: 20"
+            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900"
+          />
+        </div>
+
+        {/* 税率の選択 */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            消費税率
+          </label>
+          <div className="flex gap-4">
+            <button
+              type="button"
+              onClick={() => setTaxRate(10)}
+              className={`flex-1 py-2 rounded-lg border ${
+                taxRate === 10
+                  ? 'bg-blue-600 text-white border-blue-600'
+                  : 'bg-white text-gray-700 border-gray-300'
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+              10%
+            </button>
+            <button
+              type="button"
+              onClick={() => setTaxRate(8)}
+              className={`flex-1 py-2 rounded-lg border ${
+                taxRate === 8
+                  ? 'bg-blue-600 text-white border-blue-600'
+                  : 'bg-white text-gray-700 border-gray-300'
+              }`}
             >
-              Learning
-            </a>{" "}
-            center.
+              8%（軽減税率）
+            </button>
+          </div>
+        </div>
+
+        {/* 計算結果の表示 */}
+        <div className="bg-blue-50 p-4 rounded-lg text-center space-y-1">
+          <p className="text-sm text-gray-600">お支払い金額（税込）</p>
+          <p className="text-3xl font-bold text-blue-700">
+            {finalPrice.toLocaleString()} 円
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
