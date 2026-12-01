@@ -1,49 +1,236 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
-a {
-  color: inherit;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 上部の遷移メニュー（タブ） */
+header {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px 16px 0;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background-color: #e2e8f0;
+  padding: 6px;
+  border-radius: 16px;
+}
+
+nav a {
+  display: block;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 15px;
   text-decoration: none;
+  color: #475569;
+  transition: all 0.2s;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+  color: #0f172a;
+}
+
+/* 現在開いているページのタブを白く目立たせる */
+nav a[class*="bg-white"] {
+  background-color: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* メインの白いカード */
+main {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px 16px 48px;
+}
+
+main > div {
+  background-color: #ffffff;
+  padding: 28px 24px;
+  border-radius: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+h1 + p {
+  font-size: 13px;
+  text-align: center;
+  color: #64748b;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+/* 入力フォーム */
+input[type="number"] {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  background-color: #ffffff;
+}
+
+/* 単位（円、% OFF、cm、kg）の位置調整 */
+.relative {
+  position: relative;
+}
+
+.relative span {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-weight: bold;
+}
+
+/* 税率ボタン */
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.grid-cols-2 button {
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 15px;
+  border: 2px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+}
+
+.grid-cols-2 button[class*="bg-blue-600"] {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+/* 計算結果ボックス */
+div[class*="from-blue-50"],
+div[class*="from-emerald-50"] {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+div[class*="from-emerald-50"] {
+  background-color: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+div[class*="from-blue-50"] p:first-child,
+div[class*="from-emerald-50"] p:first-child {
+  font-size: 13px;
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+div[class*="from-emerald-50"] p:first-child {
+  color: #059669;
+}
+
+div[class*="from-blue-50"] p:nth-child(2),
+div[class*="from-emerald-50"] p:nth-child(2) {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+div[class*="from-emerald-50"] p:nth-child(2) {
+  color: #064e3b;
+}
+
+/* 電卓の画面とボタン */
+div[class*="bg-slate-900"] {
+  background-color: #0f172a;
+  color: #ffffff;
+  text-align: right;
+  font-size: 32px;
+  font-family: monospace;
+  padding: 20px;
+  border-radius: 16px;
+  overflow-x: auto;
+}
+
+.grid-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.grid-cols-4 button {
+  padding: 16px 0;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: 800;
+  border: none;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.grid-cols-4 button:hover {
+  background-color: #e2e8f0;
+}
+
+.grid-cols-4 button[class*="bg-rose-100"] {
+  background-color: #ffe4e6;
+  color: #e11d48;
+}
+
+.grid-cols-4 button[class*="bg-indigo-100"] {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.grid-cols-4 button[class*="bg-blue-600"] {
+  background-color: #2563eb;
+  color: #ffffff;
 }

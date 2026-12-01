@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 
 export default function CalculatorAppPage() {
@@ -9,7 +8,6 @@ export default function CalculatorAppPage() {
   const [operator, setOperator] = useState(null);
   const [waitingForNewValue, setWaitingForNewValue] = useState(false);
 
-  // 数字ボタン
   const handleNumber = (num) => {
     if (waitingForNewValue) {
       setDisplay(String(num));
@@ -19,10 +17,8 @@ export default function CalculatorAppPage() {
     }
   };
 
-  // 演算子ボタン（+ - × ÷）
   const handleOperator = (nextOp) => {
     const inputValue = parseFloat(display);
-
     if (prevValue === null) {
       setPrevValue(inputValue);
     } else if (operator) {
@@ -30,12 +26,10 @@ export default function CalculatorAppPage() {
       setDisplay(String(result));
       setPrevValue(result);
     }
-
     setWaitingForNewValue(true);
     setOperator(nextOp);
   };
 
-  // 実際の計算処理
   const calculate = (a, b, op) => {
     if (op === '+') return a + b;
     if (op === '-') return a - b;
@@ -44,7 +38,6 @@ export default function CalculatorAppPage() {
     return b;
   };
 
-  // イコール（=）
   const handleEqual = () => {
     if (!operator || prevValue === null) return;
     const inputValue = parseFloat(display);
@@ -55,7 +48,6 @@ export default function CalculatorAppPage() {
     setWaitingForNewValue(true);
   };
 
-  // クリア（C）
   const handleClear = () => {
     setDisplay('0');
     setPrevValue(null);
@@ -71,56 +63,43 @@ export default function CalculatorAppPage() {
   ];
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-4 space-y-6">
-      {/* ナビゲーション */}
-      <nav className="flex gap-3 bg-white p-2 rounded-xl shadow-sm">
-        <Link href="/" className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 font-medium text-sm">
-          割引・税込
-        </Link>
-        <Link href="/bmi" className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 font-medium text-sm">
-          BMI計算
-        </Link>
-        <Link href="/dentaku" className="px-4 py-2 rounded-lg bg-purple-600 text-white font-medium text-sm">
-          電卓
-        </Link>
-      </nav>
-
-      {/* 電卓本体 */}
-      <div className="bg-white p-6 rounded-xl shadow-md w-full max-w-xs space-y-4">
-        <h1 className="text-xl font-bold text-gray-800 text-center">電卓</h1>
-
-        {/* 液晶画面 */}
-        <div className="bg-gray-900 text-white text-right text-3xl font-mono p-4 rounded-lg overflow-x-auto">
-          {display}
-        </div>
-
-        {/* ボタングリッド */}
-        <div className="grid grid-cols-4 gap-2">
-          {buttons.map((btn) => (
-            <button
-              key={btn}
-              type="button"
-              onClick={() => {
-                if (btn === 'C') handleClear();
-                else if (btn === '=') handleEqual();
-                else if (['+', '-', '×', '÷'].includes(btn)) handleOperator(btn);
-                else handleNumber(btn);
-              }}
-              className={`py-3 rounded-lg font-bold text-lg transition ${
-                btn === 'C'
-                  ? 'bg-red-100 text-red-600 hover:bg-red-200'
-                  : btn === '='
-                  ? 'bg-purple-600 text-white hover:bg-purple-700'
-                  : ['+', '-', '×', '÷'].includes(btn)
-                  ? 'bg-purple-100 text-purple-700 hover:bg-purple-200'
-                  : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-              }`}
-            >
-              {btn}
-            </button>
-          ))}
-        </div>
+    <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-100 w-full max-w-md space-y-5">
+      <div className="text-center space-y-1">
+        <h1 className="text-2xl font-extrabold text-slate-800">電卓</h1>
+        <p className="text-xs text-slate-500">四則演算に対応しています</p>
       </div>
-    </main>
+
+      {/* 液晶画面 */}
+      <div className="bg-slate-900 text-white text-right text-4xl font-mono p-5 rounded-2xl shadow-inner overflow-x-auto tracking-wider">
+        {display}
+      </div>
+
+      {/* ボタングリッド */}
+      <div className="grid grid-cols-4 gap-3">
+        {buttons.map((btn) => (
+          <button
+            key={btn}
+            type="button"
+            onClick={() => {
+              if (btn === 'C') handleClear();
+              else if (btn === '=') handleEqual();
+              else if (['+', '-', '×', '÷'].includes(btn)) handleOperator(btn);
+              else handleNumber(btn);
+            }}
+            className={`py-4 rounded-2xl font-extrabold text-xl transition active:scale-95 ${
+              btn === 'C'
+                ? 'bg-rose-100 text-rose-600 hover:bg-rose-200'
+                : btn === '='
+                ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md'
+                : ['+', '-', '×', '÷'].includes(btn)
+                ? 'bg-indigo-100 text-indigo-700 hover:bg-indigo-200'
+                : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+            }`}
+          >
+            {btn}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

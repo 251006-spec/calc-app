@@ -1,11 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 
 export default function HomePage() {
   const [price, setPrice] = useState('');
-  const [discount, setDiscount] = useState('0');
+  const [discount, setDiscount] = useState('');
   const [taxRate, setTaxRate] = useState(10);
 
   const numericPrice = Number(price) || 0;
@@ -14,77 +13,84 @@ export default function HomePage() {
   const finalPrice = Math.floor(discountedPrice * (1 + taxRate / 100));
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-gray-100 p-4 space-y-6">
-      {/* ページ遷移ナビゲーション */}
-      <nav className="flex gap-3 bg-white p-2 rounded-xl shadow-sm">
-        <Link href="/" className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium text-sm">
-          割引・税込
-        </Link>
-        <Link href="/bmi" className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 font-medium text-sm">
-          BMI計算
-        </Link>
-        <Link href="/dentaku" className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 font-medium text-sm">
-          電卓
-        </Link>
-      </nav>
+    <div className="bg-white p-6 sm:p-8 rounded-3xl shadow-lg border border-slate-100 w-full max-w-md space-y-6">
+      <div className="text-center space-y-1">
+        <h1 className="text-2xl font-extrabold text-slate-800">割引・税込計算</h1>
+        <p className="text-xs text-slate-500">金額と割引率を入力してください</p>
+      </div>
 
-      {/* 割引・税込計算ツール本体 */}
-      <div className="bg-white p-6 rounded-xl shadow-md w-full max-w-md space-y-5">
-        <h1 className="text-xl font-bold text-gray-800 text-center">
-          割引・税込計算ツール
-        </h1>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">元の金額（円）</label>
+      {/* 元値の入力 */}
+      <div className="space-y-2">
+        <label className="block text-sm font-bold text-slate-700">元の金額</label>
+        <div className="relative">
           <input
             type="number"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            placeholder="例: 1000"
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900"
+            placeholder="1000"
+            className="w-full bg-slate-50 border-2 border-slate-200 focus:border-blue-500 focus:bg-white focus:outline-none rounded-xl p-3.5 pr-10 text-lg font-bold text-slate-900 transition"
           />
+          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">
+            円
+          </span>
         </div>
+      </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">割引率（%）</label>
+      {/* 割引率の入力 */}
+      <div className="space-y-2">
+        <label className="block text-sm font-bold text-slate-700">割引率</label>
+        <div className="relative">
           <input
             type="number"
             value={discount}
             onChange={(e) => setDiscount(e.target.value)}
-            placeholder="例: 20"
-            className="w-full border border-gray-300 rounded-lg p-2 text-gray-900"
+            placeholder="20"
+            className="w-full bg-slate-50 border-2 border-slate-200 focus:border-blue-500 focus:bg-white focus:outline-none rounded-xl p-3.5 pr-10 text-lg font-bold text-slate-900 transition"
           />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">消費税率</label>
-          <div className="flex gap-4">
-            <button
-              type="button"
-              onClick={() => setTaxRate(10)}
-              className={`flex-1 py-2 rounded-lg border ${
-                taxRate === 10 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300'
-              }`}
-            >
-              10%
-            </button>
-            <button
-              type="button"
-              onClick={() => setTaxRate(8)}
-              className={`flex-1 py-2 rounded-lg border ${
-                taxRate === 8 ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300'
-              }`}
-            >
-              8%（軽減税率）
-            </button>
-          </div>
-        </div>
-
-        <div className="bg-blue-50 p-4 rounded-lg text-center space-y-1">
-          <p className="text-sm text-gray-600">お支払い金額（税込）</p>
-          <p className="text-3xl font-bold text-blue-700">{finalPrice.toLocaleString()} 円</p>
+          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">
+            % OFF
+          </span>
         </div>
       </div>
-    </main>
+
+      {/* 税率の選択 */}
+      <div className="space-y-2">
+        <label className="block text-sm font-bold text-slate-700">消費税率</label>
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => setTaxRate(10)}
+            className={`py-3.5 rounded-xl font-bold border-2 transition ${
+              taxRate === 10
+                ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            10%（標準）
+          </button>
+          <button
+            type="button"
+            onClick={() => setTaxRate(8)}
+            className={`py-3.5 rounded-xl font-bold border-2 transition ${
+              taxRate === 8
+                ? 'bg-blue-600 text-white border-blue-600 shadow-md'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            8%（軽減）
+          </button>
+        </div>
+      </div>
+
+      {/* 計算結果 */}
+      <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-5 rounded-2xl text-center space-y-1">
+        <p className="text-xs font-bold text-blue-600 uppercase tracking-wider">
+          お支払い金額（税込）
+        </p>
+        <p className="text-4xl font-extrabold text-blue-900">
+          {finalPrice.toLocaleString()} <span className="text-xl font-bold">円</span>
+        </p>
+      </div>
+    </div>
   );
 }
