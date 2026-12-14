@@ -6,7 +6,7 @@
 
 * **フロントエンド / フレームワーク**: Next.js (App Router), React, JavaScript, CSS
 * **外部 Web API**: ExchangeRate-API (`open.er-api.com`) ※リアルタイムのドル円レート取得に使用
-* **データベース**: Vercel Marketplace (Upstash Redis) ※計算履歴の永続化に使用
+* **データベース**: Redisを今回使いました。理由はWebやAIで調べてRedisはPostgreSQLやMongoDB等の他のDBと比較して高速で処理可能かつ、規模や負荷が増えても、性能を保ったまま処理能力を広げられる性質がある点が計算アプリに最適だと感じたからです。
 * **テスト**: Jest, React Testing Library
 * **CI/CD・ホスティング**: GitHub Actions (Lint / Test / Build の自動実行), Vercel
 
