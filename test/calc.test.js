@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { calculateTaxedPrice, calculateBmi, convertJpyToUsd } from '../utils/calc';
 import HomePage from '../app/page';
 import BmiPage from '../app/bmi/page';
@@ -24,8 +24,11 @@ describe('計算ロジックの単体テスト', () => {
 
 // 2. 画面のテスト（表示・操作）
 describe('画面表示とユーザー操作のテスト', () => {
-  test('4. 割引・税込計算画面で金額を入力すると結果が更新される', () => {
-    render(<HomePage />);
+  test('4. 割引・税込計算画面で金額を入力すると結果が更新される', async () => {
+    await act(async () => {
+      render(<HomePage />);
+    });
+
     const priceInput = screen.getByPlaceholderText('1000');
     fireEvent.change(priceInput, { target: { value: '2000' } });
     // 2000円の10%税込 = 2,200 円
